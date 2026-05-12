@@ -4,7 +4,6 @@
   </div>
 
   <div class="card-body">
-    
     <!-- Alerta de Erro -->
     @if (mensagemErro()) {
       <div class="alert alert-danger">{{ mensagemErro() }}</div>
@@ -20,7 +19,6 @@
           id="clienteId"
           class="form-control"
           formControlName="clienteId"
-          placeholder="Ex: 123"
         />
 
         <!-- Mensagens de Erro usando a sintaxe @if -->
@@ -47,7 +45,6 @@
           id="valor"
           class="form-control"
           formControlName="valor"
-          placeholder="10000"
         />
 
         @if (
@@ -110,10 +107,82 @@
       <button
         type="submit"
         class="btn btn-primary w-100"
-        [disabled]="simulacaoForm.invalid"
+        [disabled]="simulacaoForm.invalid || isLoading()"
       >
-        Simular Investimento
+        @if (isLoading()) {
+          <span
+            class="spinner-border spinner-border-sm me-2"
+            aria-hidden="true"
+          ></span>
+          Aguarde a simulação...
+        } @else {
+          Simular Investimento
+        }
       </button>
     </form>
   </div>
+</div>
+
+<!-- RESULTADO DA SIMULAÇÃO NA MESMA PÁGINA DE SIMULAÇÃO -->
+
+<div class="container mt-4 mb-4">
+  @if (resultadoSimulacao()) {
+    <div class="col-md-5 mt-4 mt-md-0">
+      <div class="card shadow-sm border-success">
+        <div class="card-header bg-success text-white">
+          <h5 class="mb-0">Resultado da Simulação</h5>
+        </div>
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col-6">
+              <span class="text-muted d-block small">Produto</span>
+              <span class="fw-bold fs-5">{{ resultadoSimulacao().nome }}</span>
+            </div>
+
+            <div class="col-6">
+              <span class="text-muted d-block small">Tipo</span>
+              <span class="fw-bold fs-5">{{ resultadoSimulacao().tipo }}</span>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-4">
+              <span class="text-muted d-block small">Valor Investido</span>
+              <!-- O pipe 'currency' formata o número para dinheiro -->
+              <span class="fw-bold">{{
+                resultadoSimulacao().valorInvestido
+                  | currency: "BRL" : "symbol" : "1.2-2"
+              }}</span>
+            </div>
+            <div class="col-4">
+              <span class="text-muted d-block small">Prazo</span>
+              <span class="fw-bold"
+                >{{ resultadoSimulacao().prazo }} meses</span
+              >
+            </div>
+            <div class="col-4">
+              <span class="text-muted d-block small">Risco</span>
+              <span class="fw-bold">{{ resultadoSimulacao().risco }}</span>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="text-center p-3 bg-light rounded">
+            <span class="text-muted d-block mb-1"
+              >Valor Bruto Final Estimado</span
+            >
+            <h2 class="text-success mb-0">
+              {{ resultadoSimulacao().valorFinal | currency: "BRL" }}
+            </h2>
+          </div>
+
+          <div class="text-center mt-3 text-muted small">
+            Simulação realizada em:
+            {{ resultadoSimulacao().dataSimulacao | date: "dd/MM/yyyy HH:mm" }}
+          </div>
+        </div>
+      </div>
+    </div>
+  }
 </div>

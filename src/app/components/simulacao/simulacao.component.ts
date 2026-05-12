@@ -6,10 +6,13 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { SimulacaoService } from '../../core/simulacao.service';
+import { CommonModule } from '@angular/common';
+import { CurrencyPipe } from '@angular/common';
+
 
 @Component({
   selector: 'app-simulacao',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, CommonModule,CurrencyPipe],
   templateUrl: './simulacao.component.html',
   styleUrl: './simulacao.component.css',
 })
@@ -33,17 +36,17 @@ export class SimulacaoComponent {
     tipoProduto: ['', [Validators.required]],
   });
 
-  //Quando o botão do formulário é acionado.
+  //Quando o botão do formulário é clicado.
 
   submitForm() {
     if (this.simulacaoForm.valid) {
       console.log('criou o objeto abaixo:');
       console.log(this.simulacaoForm.value); // retorna um objeto com as propriedades do formulário
 
-      // 1. Limpa erros antigos e ativa o loading
-      this.mensagemErro.set(''); //vai setar a signal de mensagens de erro para vazio.
-      this.isLoading.set(false); //fala que não está mais carregando pq o formulário já está válido.
-      this.resultadoSimulacao.set(null);
+      // // 1. Limpa erros antigos e ativa o loading
+      // this.mensagemErro.set(''); //vai setar a signal de mensagens de erro para vazio.
+      // this.isLoading.set(false); //fala que não está mais carregando pq o formulário já está válido.
+      // this.resultadoSimulacao.set(null);
 
       // 2. Chama o serviço
       //vai se inscrever no observable da service.
@@ -54,14 +57,15 @@ export class SimulacaoComponent {
             this.resultadoSimulacao.set(res);
             this.isLoading.set(false);
             this.simulacaoForm.reset();
-            console.log('Simulação realizada com sucesso!');
+            console.log('Simulação realizada com sucesso!', res);
+            alert('Simulação realizada com sucesso!');
           },
           error: (err) => {
             this.isLoading.set(false);
             this.mensagemErro.set(
               'Ocorreu um erro ao comunicar com o servidor. Verifique se a API está disponível e tente novamente mais tarde.',
             );
-            console.log(this.mensagemErro());
+            alert(err);
           },
         });
     } else {

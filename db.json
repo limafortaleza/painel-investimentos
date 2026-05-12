@@ -66,6 +66,220 @@
       "prazoMeses": 5,
       "tipoProduto": "CDB",
       "id": "2b2m17kPAXE"
+    },
+    {
+      "clienteId": 12,
+      "valor": 12000,
+      "prazoMeses": 12,
+      "tipoProduto": "LCI",
+      "id": "MsDQdGci05E"
+    },
+    {
+      "clienteId": 12,
+      "valor": 12200,
+      "prazoMeses": 12,
+      "tipoProduto": "LCI",
+      "id": "wriPWKFF-54"
+    },
+    {
+      "clienteId": 12,
+      "valor": 12,
+      "prazoMeses": 12,
+      "tipoProduto": "CDB",
+      "id": "Sfu5wFYdiYs"
+    },
+    {
+      "clienteId": 1,
+      "valor": 10000,
+      "prazoMeses": 12,
+      "tipoProduto": "LCI",
+      "id": "fTH7xXUYC64"
+    },
+    {
+      "clienteId": 12,
+      "produto": "CDB CAIXA 2026",
+      "valorInvestido": 12000,
+      "valorFinal": "13521.90",
+      "prazo": 12,
+      "dataSimulacao": "10/05/2026, 20:21:25",
+      "id": "CTbdire0jYg"
+    },
+    {
+      "clienteId": 12,
+      "produto": "CDB CAIXA 2026",
+      "valorInvestido": 12000,
+      "valorFinal": "13521.90",
+      "prazo": 12,
+      "dataSimulacao": "10/05/2026, 20:25:48",
+      "id": "WXozyu547E4"
+    },
+    {
+      "clienteId": 1,
+      "produto": "CDB CAIXA 2026",
+      "valorInvestido": 10000,
+      "valorFinal": "10510.10",
+      "prazo": 5,
+      "dataSimulacao": "11/05/2026, 20:22:44",
+      "id": "B0miVB7x5xc"
+    },
+    {
+      "clienteId": 1,
+      "produto": "LCI CAIXA 2026",
+      "valorInvestido": 10000,
+      "valorFinal": "11268.25",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 20:26:44",
+      "id": "jzFRsyZUJBE"
+    },
+    {
+      "clienteId": 1,
+      "produto": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 10000,
+      "valorFinal": "11268.25",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 20:27:46",
+      "id": "9PZVrj3K07c"
+    },
+    {
+      "clienteId": 1,
+      "nome": "LCI CAIXA 2026",
+      "tipo": "LCI",
+      "valorInvestido": 10000,
+      "valorFinal": "11268.25",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 20:28:25",
+      "id": "laLEpDRzJbA"
+    },
+    {
+      "clienteId": 1,
+      "nome": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 10000,
+      "valorFinal": "11268.25",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 20:34:29",
+      "id": "WS_o-ODWulw"
+    },
+    {
+      "clienteId": 123,
+      "nome": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 1000,
+      "valorFinal": "1126.83",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 20:52:20",
+      "id": "Kt2fhYpBCNg"
+    },
+    {
+      "clienteId": 1,
+      "nome": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 12000,
+      "valorFinal": "13521.90",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 21:01:30",
+      "risco": "Médio",
+      "id": "QIivLU4uDvs"
+    },
+    {
+      "clienteId": 12,
+      "nome": "LCI CAIXA 2026",
+      "tipo": "LCI",
+      "valorInvestido": 1265000,
+      "valorFinal": "1425433.66",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 21:04:26",
+      "risco": "Médio",
+      "id": "mrY374_C1sI"
+    },
+    {
+      "clienteId": 12,
+      "nome": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 12000,
+      "valorFinal": "13521.90",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 21:06:09",
+      "risco": "Médio",
+      "id": "siH7yRZaRrk"
+    },
+    {
+      "clienteId": 12,
+      "nome": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 12000,
+      "valorFinal": "13521.90",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 21:09:40",
+      "risco": "Médio",
+      "id": "DbP8wqdrAvs"
+    },
+    {
+      "clienteId": 1,
+      "nome": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 120000,
+      "valorFinal": "135219.00",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 21:10:56",
+      "risco": "Médio",
+      "id": "xqQB9o1O7oE"
+    },
+    {
+      "clienteId": 1,
+      "nome": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 12000,
+      "valorFinal": "12120.00",
+      "prazo": 1,
+      "dataSimulacao": "11/05/2026, 21:12:07",
+      "risco": "Médio",
+      "id": "xxB4WPLRE3Q"
+    },
+    {
+      "clienteId": 2,
+      "nome": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 12000,
+      "valorFinal": "13521.90",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 21:12:42",
+      "risco": "Médio",
+      "id": "tBsz-F7O1k0"
+    },
+    {
+      "clienteId": 1,
+      "nome": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 120000,
+      "valorFinal": "135219.00",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 21:15:27",
+      "risco": "Médio",
+      "id": "wIkkTtbgWiw"
+    },
+    {
+      "clienteId": 12,
+      "nome": "CDB CAIXA 2026",
+      "tipo": "CDB",
+      "valorInvestido": 12,
+      "valorFinal": "13.52",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 21:17:36",
+      "risco": "Médio",
+      "id": "Ry0LHUIM4sI"
+    },
+    {
+      "clienteId": 1,
+      "nome": "LCI CAIXA 2026",
+      "tipo": "LCI",
+      "valorInvestido": 12000,
+      "valorFinal": "13521.90",
+      "prazo": 12,
+      "dataSimulacao": "11/05/2026, 21:19:06",
+      "risco": "Médio",
+      "id": "92bGkeI2QvY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

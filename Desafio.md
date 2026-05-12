@@ -14,22 +14,6 @@ Entregar uma aplicação Angular 19 capaz de:
 
 • Consultar histórico de simulações por cliente (lista/tabela)
 
-• Desafio Técnico Front-end
-
-Angular 19 — Painel de Simulação de Investimentos (MVP)
-
-1. Contexto
-
-A CAIXA está evoluindo sua experiência digital de investimentos. Seu desafio é construir uma interface web em Angular 19 que permita ao usuário simular investimentos e consultar o histórico de simulações consumindo uma API REST.
-
-2. Objetivo
-
-Entregar uma aplicação Angular 19 capaz de:
-
-• Criar uma simulação (formulário → chamada à API → exibir resultado)
-
-• Consultar histórico de simulações por cliente (lista/tabela)
-
 • Aplicar validações, feedback de erro e organização mínima de código
 
 • Incluir testes básicos
@@ -44,9 +28,9 @@ O candidato tem 5 dias úteis para concluir e entregar a solução.
 
 • TypeScript
 
-• HttpClient (consumo de API)
+• HttpClient (consumo de API) -ok
 
-• Reactive Forms
+• Reactive Forms -ok 
 
 • Standalone components (recomendado/padrão em projetos novos)
 
@@ -102,13 +86,13 @@ Response (exemplo):
 
 A aplicação deve conter no mínimo as rotas:
 
-• /simular — Tela de simulação
-• /historico — Tela com histórico de simulações
-• (Opcional) / redireciona para /simular
+• /simular — Tela de simulação - ok
+• /historico — Tela com histórico de simulações -ok
+• (Opcional) / redireciona para /simular -ok
 
 6.2 Tela "Simular"
 
-A tela deve conter um formulário (Reactive Forms) com os campos:
+A tela deve conter um formulário (Reactive Forms) com os campos: ok
 
 • clienteId (number)
 • valor (number)
