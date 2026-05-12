@@ -1,0 +1,72 @@
+{
+  "simulacoes": [
+    {
+      "id": "1",
+      "clienteId": 123,
+      "produto": "CDB Caixa 2026",
+      "valorInvestido": 10000,
+      "valorFinal": 11200,
+      "prazoMeses": 12,
+      "dataSimulacao": "2026-02-23T14:00:00Z"
+    },
+    {
+      "clienteId": 12,
+      "valor": 12000,
+      "prazoMeses": 12,
+      "tipoProduto": "LCI",
+      "id": "odtkJysL3Sw"
+    },
+    {
+      "clienteId": 2,
+      "valor": 25,
+      "prazoMeses": 12,
+      "tipoProduto": "LCA",
+      "id": "Kh7YZ-HBXSM"
+    },
+    {
+      "clienteId": 12,
+      "valor": 12000,
+      "prazoMeses": 2,
+      "tipoProduto": "LCI",
+      "id": "9jah1Ysvfbg"
+    },
+    {
+      "clienteId": 2,
+      "valor": 2000,
+      "prazoMeses": 12,
+      "tipoProduto": "CDB",
+      "id": "RxN_DBPKyx8"
+    },
+    {
+      "clienteId": 2,
+      "produto": "LCI CAIXA 2026",
+      "valorInvestido": 10000,
+      "valorFinal": "11268.25",
+      "prazo": 12,
+      "dataSimulacao": "10/05/2026, 19:32:14",
+      "id": "DMLJYvzplHk"
+    },
+    {
+      "clienteId": 1,
+      "valor": 50000,
+      "prazoMeses": 12,
+      "tipoProduto": "LCI",
+      "id": "3lo7viB9ZuA"
+    },
+    {
+      "clienteId": 12,
+      "valor": 12000,
+      "prazoMeses": 12,
+      "tipoProduto": "CDB",
+      "id": "VAVA7UiJEAY"
+    },
+    {
+      "clienteId": 1,
+      "valor": 1200,
+      "prazoMeses": 5,
+      "tipoProduto": "CDB",
+      "id": "2b2m17kPAXE"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

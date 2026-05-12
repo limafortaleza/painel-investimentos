@@ -1,0 +1,119 @@
+<div class="card shadow-sm max-w-md mx-auto mt-4">
+  <div class="card-header bg-white">
+    <h4 class="mb-0">Nova Simulação</h4>
+  </div>
+
+  <div class="card-body">
+    
+    <!-- Alerta de Erro -->
+    @if (mensagemErro()) {
+      <div class="alert alert-danger">{{ mensagemErro() }}</div>
+    }
+
+    <!-- Ligamos a tag form ao nosso simulacaoForm -->
+    <form [formGroup]="simulacaoForm" (ngSubmit)="submitForm()">
+      <!-- Campo Cliente ID -->
+      <div class="mb-3">
+        <label for="clienteId" class="form-label">ID do Cliente</label>
+        <input
+          type="number"
+          id="clienteId"
+          class="form-control"
+          formControlName="clienteId"
+          placeholder="Ex: 123"
+        />
+
+        <!-- Mensagens de Erro usando a sintaxe @if -->
+        @if (
+          simulacaoForm.get("clienteId")?.invalid &&
+          simulacaoForm.get("clienteId")?.touched
+        ) {
+          <div class="text-danger small mt-1">
+            @if (simulacaoForm.get("clienteId")?.hasError("required")) {
+              <span>O ID do cliente é obrigatório.</span>
+            }
+            @if (simulacaoForm.get("clienteId")?.hasError("min")) {
+              <span>O ID deve ser maior que zero.</span>
+            }
+          </div>
+        }
+      </div>
+
+      <!-- Campo Valor -->
+      <div class="mb-3">
+        <label for="valor" class="form-label">Valor (R$)</label>
+        <input
+          type="number"
+          id="valor"
+          class="form-control"
+          formControlName="valor"
+          placeholder="10000"
+        />
+
+        @if (
+          simulacaoForm.get("valor")?.invalid &&
+          simulacaoForm.get("valor")?.touched
+        ) {
+          <div class="text-danger small mt-1">
+            Valor é obrigatório e deve ser maior que zero.
+          </div>
+        }
+      </div>
+
+      <!-- Campo Prazo -->
+      <div class="mb-3">
+        <label for="prazoMeses" class="form-label">Prazo (Meses)</label>
+        <input
+          type="number"
+          id="prazoMeses"
+          class="form-control"
+          formControlName="prazoMeses"
+          placeholder="12"
+        />
+
+        @if (
+          simulacaoForm.get("prazoMeses")?.invalid &&
+          simulacaoForm.get("prazoMeses")?.touched
+        ) {
+          <div class="text-danger small mt-1">
+            Prazo é obrigatório e deve ser maior que zero.
+          </div>
+        }
+      </div>
+
+      <!-- Campo Tipo de Produto -->
+      <div class="mb-4">
+        <label for="tipoProduto" class="form-label">Produto</label>
+        <select
+          id="tipoProduto"
+          class="form-select"
+          formControlName="tipoProduto"
+        >
+          <option value="" disabled selected>Selecione um produto</option>
+          <option value="CDB">CDB</option>
+          <option value="LCI">LCI</option>
+          <option value="LCA">LCA</option>
+        </select>
+
+        @if (
+          simulacaoForm.get("tipoProduto")?.invalid &&
+          simulacaoForm.get("tipoProduto")?.touched
+        ) {
+          <div class="text-danger small mt-1">
+            Selecione um tipo de produto.
+          </div>
+        }
+      </div>
+
+      <!-- Botão Submit: Fica desativado se o form for inválido -->
+      <!-- É mais moderno do que usar um @if -->
+      <button
+        type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="simulacaoForm.invalid"
+      >
+        Simular Investimento
+      </button>
+    </form>
+  </div>
+</div>
