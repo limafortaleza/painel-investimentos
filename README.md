@@ -1,59 +1,76 @@
-# PainelInvestimentos
+# 🏦 Desafio Técnico: Painel de Simulação de Investimentos
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.25.
+Este projeto é uma aplicação Single Page Application (SPA) desenvolvida em **Angular 19**, construída para atender aos requisitos de um desafio técnico de simulação de investimentos. A aplicação permite realizar simulações de rentabilidade e consultar o histórico de transações, comunicando-se com uma API simulada.
 
-## Development server
+## 🚀 Tecnologias e Arquitetura Utilizadas
 
-To start a local development server, run:
+O projeto foi desenvolvido adotando as melhores práticas e as APIs mais recentes do ecossistema Angular:
 
-```bash
-ng serve
-```
+- **Angular 19:** Utilizando _Standalone Components_ (dispensando módulos tradicionais).
+- **Signals:** Gerenciamento de estado local reativo e moderno (`signal`, `computed`).
+- **Novo Control Flow:** Uso das diretivas `@if`, `@for` e `@empty` nativas do Angular para renderização de templates mais limpos.
+- **Formulários Reativos (Reactive Forms):** Validações robustas e tipadas no lado do cliente.
+- **Bootstrap 5:** Estilização responsiva e componentes de UI (via CDN).
+- **JSON Server:** Mock de API REST para simular um backend completo (GET, POST).
+- **Jasmine & Karma:** Testes unitários automatizados.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### ✨ Diferenciais Implementados (Bônus)
 
-## Code scaffolding
+- **Interceptor HTTP Global:** Tratamento centralizado de erros de rede (HTTP 400, 422, 5xx) que intercepta falhas e repassa mensagens de negócio formatadas para os componentes.
+- **Ordenação no Frontend:** O histórico de simulações é ordenado cronologicamente (da mais recente para a mais antiga) manipulando objetos `Date` diretamente no JavaScript.
+- **UX/UI Aprimorada:** Feedbacks visuais como _spinners_ de carregamento (`isLoading`), desabilitação de botões durante requisições e mensagens de erro amigáveis.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+#### ⚙️ Pré-requisitos
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Antes de começar, você precisará ter instalado em sua máquina:
 
-```bash
-ng generate --help
-```
+- [Node.js](https://nodejs.org/) (versão 18.13 ou superior)
+- [Angular CLI](https://angular.io/cli) (versão 19+)
 
-## Building
+---
 
-To build the project run:
+##### 🛠️ Como Executar o Projeto
 
-```bash
-ng build
-```
+**1. Clone o repositório e instale as dependências**
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Abra o terminal e execute:
 
-## Running unit tests
+Bash
+`npm install`
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+**2. Inicie a Fake API (JSON Server)**
 
-```bash
-ng test
-```
+O projeto precisa que o backend simulado esteja rodando para salvar e buscar os dados. Mantenha este terminal aberto.
 
-## Running end-to-end tests
+`npm run api`
 
-For end-to-end (e2e) testing, run:
+- A API ficará disponível em [http://localhost:3000]
 
-```bash
-ng e2e
-```
+**3. Inicie a Aplicação Angular**
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Abra uma nova aba no terminal e execute:
 
-## Additional Resources
+`ng serve`
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- A aplicação ficará disponível em [http://localhost:4200]
+
+---
+
+###### 🧪 Como Executar os Testes Unitários
+
+- O projeto conta com testes unitários focados na regra de negócio (validação do formulário de simulação) e na comunicação HTTP (Mock do serviço de histórico).
+
+- Para rodar a bateria de testes, execute no terminal:
+
+Bash
+`ng test`
+
+- Uma janela do navegador será aberta com o Karma exibindo o relatório dos testes executados com sucesso.
+
+---
+
+👨‍💻 Autor 😛
+**João Paulo Lima**
+_Front-end Desenvolvedor Web_

@@ -12,15 +12,10 @@ export class SimulacaoService {
 
   constructor() {}
 
-  simularInvestimento(simulacao: any): Observable<any> {
-    const txJuros = 0.01;
-    const valorFinalCalculado =
-      simulacao.valor * Math.pow(1 + txJuros, simulacao.prazoMeses);
+  //Calculando o risco:
 
-    //Calculando o risco:
-
+  private calcularRisco(simulacao: any): string {
     let pontos = 0;
-    let risco:string='';
 
     // Tipo de Produto
 
@@ -50,13 +45,18 @@ export class SimulacaoService {
 
     // Resultado
     if (pontos <= 3) {
-      risco='Baixo';
+      return 'Baixo';
     } else if (pontos <= 6) {
-      risco='Médio';
+      return 'Médio';
     } else {
-      risco='Alto';
+      return 'Alto';
     }
+  }
 
+  simularInvestimento(simulacao: any): Observable<any> {
+    const txJuros = 0.01;
+    const valorFinalCalculado =
+      simulacao.valor * Math.pow(1 + txJuros, simulacao.prazoMeses);
 
     // Montamos o objeto no formato exato que a API falsa espera receber e guardar
 
@@ -68,7 +68,7 @@ export class SimulacaoService {
       valorFinal: Number(valorFinalCalculado).toFixed(2),
       prazo: simulacao.prazoMeses,
       dataSimulacao: new Date().toLocaleString('pt-BR'),
-      risco:risco,
+      risco: this.calcularRisco(simulacao),
     };
 
     console.log('Resultado Simulação');
@@ -78,5 +78,12 @@ export class SimulacaoService {
     return this.http
       .post<any>(this.apiUrl, resultadoSimulacao)
       .pipe(delay(800));
+  }
+
+  buscarHistoricoPorId(clienteId: number): Observable<any[]> {
+    // O json-server magicamente filtra os dados quando passamos ?clienteId=X na URL!
+    return this.http.get<any[]>(`${this.apiUrl}?clienteId=${clienteId}`).pipe(
+      delay(500), // Atraso proposital para vermos o spinner de carregamento
+    );
   }
 }

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
 import { HistoricoComponent } from './historico.component';
+import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
 
 describe('HistoricoComponent', () => {
   let component: HistoricoComponent;
@@ -8,7 +9,9 @@ describe('HistoricoComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [HistoricoComponent]
+      imports: [HistoricoComponent],
+      // Fornecemos o HttpClient para o teste não quebrar!
+      providers: [provideHttpClient(), provideHttpClientTesting()]
     })
     .compileComponents();
 

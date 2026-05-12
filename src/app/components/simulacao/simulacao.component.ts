@@ -9,10 +9,9 @@ import { SimulacaoService } from '../../core/simulacao.service';
 import { CommonModule } from '@angular/common';
 import { CurrencyPipe } from '@angular/common';
 
-
 @Component({
   selector: 'app-simulacao',
-  imports: [ReactiveFormsModule, CommonModule,CurrencyPipe],
+  imports: [ReactiveFormsModule, CommonModule, CurrencyPipe],
   templateUrl: './simulacao.component.html',
   styleUrl: './simulacao.component.css',
 })
@@ -58,14 +57,11 @@ export class SimulacaoComponent {
             this.isLoading.set(false);
             this.simulacaoForm.reset();
             console.log('Simulação realizada com sucesso!', res);
-            alert('Simulação realizada com sucesso!');
           },
           error: (err) => {
             this.isLoading.set(false);
-            this.mensagemErro.set(
-              'Ocorreu um erro ao comunicar com o servidor. Verifique se a API está disponível e tente novamente mais tarde.',
-            );
-            alert(err);
+            this.mensagemErro.set(err.message); //vem do interceptor de erro.
+
           },
         });
     } else {
